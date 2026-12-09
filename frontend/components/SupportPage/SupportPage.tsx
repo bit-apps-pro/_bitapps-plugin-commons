@@ -18,13 +18,15 @@ interface SupportPageProps {
   isTelemetryVisible?: boolean
   logoComponent: ReactNode
   pluginSlug: string
+  telemetryConsent?: ReactNode
 }
 
 export default function SupportPage({
   isCashBackVisible = false,
   isTelemetryVisible = false,
   logoComponent,
-  pluginSlug
+  pluginSlug,
+  telemetryConsent
 }: SupportPageProps) {
   const { token } = theme.useToken()
 
@@ -46,6 +48,8 @@ export default function SupportPage({
           <License pluginSlug={pluginSlug} />
 
           {isTelemetryVisible && <Improvement pluginSlug={pluginSlug} />}
+
+          {telemetryConsent}
 
           <Changelog />
 
